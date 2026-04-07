@@ -1,0 +1,57 @@
+@{
+    ViewData["Title"] = "FCI Sohag Network";
+}
+
+<section class="hero" style="background: radial-gradient(circle at top right, rgba(171, 255, 147, 0.05), transparent), radial-gradient(circle at bottom left, rgba(219, 168, 67, 0.05), transparent);">
+    <div style="display: inline-block; padding: 0.5rem 1.5rem; background: var(--primary-light); color: var(--primary); border-radius: 999px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2rem;">
+        Alumni & Student Network
+    </div>
+    <h1>Connect with <br/> <span style="color: var(--accent);">FCI Sohag Graduates</span></h1>
+    <p>Connect with successful alumni, follow career paths, and find exclusive jobs in our private community.</p>
+    
+    <div style="display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+        @if (!User.Identity!.IsAuthenticated)
+        {
+            <a asp-controller="Account" asp-action="Register" class="btn btn-primary" style="padding: 1rem 2.5rem;">
+                Join the Network
+            </a>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-secondary" style="padding: 1rem 2.5rem;">
+                Member Login
+            </a>
+        }
+        else
+        {
+            <a asp-controller="Members" asp-action="Index" class="btn btn-primary" style="padding: 1rem 2.5rem;">
+                Explore Directory
+            </a>
+        }
+    </div>
+</section>
+
+<section class="container" style="padding-bottom: 8rem;">
+    <div class="grid-3">
+        <div class="card" style="padding: 3rem; text-align: center;">
+            <div style="width: 70px; height: 70px; background: var(--primary-light); color: var(--primary); border-radius: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.75rem; margin-bottom: 2rem;">
+                <i class="fas fa-fingerprint"></i>
+            </div>
+            <h3 style="margin-bottom: 1rem;">Verified Profiles</h3>
+            <p style="font-size: 0.95rem;">Each profile is manually verified by administrators to keep the network trusted and secure.</p>
+        </div>
+
+        <div class="card" style="padding: 3rem; text-align: center;">
+            <div style="width: 70px; height: 70px; background: rgba(219, 168, 67, 0.1); color: var(--accent); border-radius: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.75rem; margin-bottom: 2rem;">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <h3 style="margin-bottom: 1rem;">Career Growth</h3>
+            <p style="font-size: 0.95rem;">Share your skills and experience to get personalized job offers from the college administration.</p>
+        </div>
+
+        <div class="card" style="padding: 3rem; text-align: center;">
+            <div style="width: 70px; height: 70px; background: rgba(37, 211, 102, 0.1); color: var(--secondary); border-radius: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.75rem; margin-bottom: 2rem;">
+                <i class="fas fa-shield-halved"></i>
+            </div>
+            <h3 style="margin-bottom: 1rem;">Secure Support</h3>
+            <p style="font-size: 0.95rem;">Direct and secure way to contact college administrators for help and support.</p>
+        </div>
+    </div>
+</section>

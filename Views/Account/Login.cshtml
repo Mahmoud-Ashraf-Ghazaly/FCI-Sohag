@@ -1,0 +1,41 @@
+@model LoginDto
+@{
+    ViewData["Title"] = "Sign In";
+}
+
+<div style="min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+    <div class="card" style="width: 100%; max-width: 450px; padding: 3.5rem; border: 1px solid var(--gray-light); box-shadow: var(--shadow-lg);">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <div style="display: inline-block; padding: 0.5rem 1.25rem; background: var(--primary-light); color: var(--primary); border-radius: 999px; font-weight: 800; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 1.5rem;">
+                Secure Gateway
+            </div>
+            <h1 style="font-size: 2.25rem; color: var(--primary); margin-bottom: 0.75rem; letter-spacing: -0.02em;">Welcome Back</h1>
+            <p style="font-size: 0.95rem; color: var(--gray);">Enter your credentials to access the network.</p>
+        </div>
+
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="ModelOnly" style="color: var(--danger); font-size: 0.85rem; margin-bottom: 2rem; background: #FEF2F2; padding: 1rem; border-radius: 12px; border: 1px solid rgba(239, 68, 68, 0.1);"></div>
+
+            <div class="form-group">
+                <label asp-for="Email" class="form-label">Email Address</label>
+                <input asp-for="Email" class="form-control" placeholder="fci@sohag.edu" style="padding: 1.1rem 1.4rem;" />
+                <span asp-validation-for="Email" style="color: var(--danger); font-size: 0.8rem; margin-top: 0.5rem; display: block;"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password" class="form-label">Password</label>
+                <input asp-for="Password" class="form-control" placeholder="••••••••" style="padding: 1.1rem 1.4rem;" />
+                <span asp-validation-for="Password" style="color: var(--danger); font-size: 0.8rem; margin-top: 0.5rem; display: block;"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 1.2rem; font-size: 1rem; margin-top: 1rem;">
+                Sign In <i class="fas fa-arrow-right"></i>
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--gray-light);">
+            <span style="color: var(--gray); font-size: 0.9rem;">New here?</span>
+            <a asp-action="Register" style="color: var(--primary); font-weight: 700; margin-left: 0.4rem;">Join the Collective</a>
+        </div>
+    </div>
+</div>

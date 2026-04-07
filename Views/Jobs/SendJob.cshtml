@@ -1,0 +1,61 @@
+@model FciSohag.Domain.Entities.JobOpportunity
+@{
+    ViewData["Title"] = "Send Job Opportunity";
+}
+
+<div style="max-width: 600px; margin: 2rem auto;">
+    <a asp-controller="Members" asp-action="Details" asp-route-id="@ViewBag.ReceiverId" style="display: inline-block; margin-bottom: 1rem; color: var(--gray); font-weight: 500;">
+        <i class="fas fa-arrow-left"></i> Back to Profile
+    </a>
+
+    <div class="card">
+        <h2 style="color: var(--primary); margin-bottom: 1.5rem;">Send Job to @ViewBag.ReceiverName</h2>
+        
+        <form asp-action="SendJob" asp-route-receiverId="@ViewBag.ReceiverId" method="post">
+            <div asp-validation-summary="ModelOnly" style="color: var(--danger); margin-bottom: 1rem;"></div>
+
+            <div class="form-group">
+                <label asp-for="Title" class="form-label">Job Title <span style="color: var(--danger);">*</span></label>
+                <input asp-for="Title" class="form-control" required placeholder="e.g. Junior .NET Developer" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Company" class="form-label">Company Name <span style="color: var(--danger);">*</span></label>
+                <input asp-for="Company" class="form-control" required placeholder="e.g. Microsoft" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Description" class="form-label">Job Description <span style="color: var(--danger);">*</span></label>
+                <textarea asp-for="Description" class="form-control" required rows="4" placeholder="Describe the role..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Requirements" class="form-label">Key Requirements</label>
+                <textarea asp-for="Requirements" class="form-control" rows="3" placeholder="List the skills needed..."></textarea>
+            </div>
+
+            <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+                <div class="form-group">
+                    <label asp-for="Location" class="form-label">Location</label>
+                    <input asp-for="Location" class="form-control" placeholder="e.g. Cairo (Remote possible)" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="SalaryRange" class="form-label">Salary Range</label>
+                    <input asp-for="SalaryRange" class="form-control" placeholder="e.g. 15K - 20K EGP" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ContactEmail" class="form-label">Contact / Application Email <span style="color: var(--danger);">*</span></label>
+                <input asp-for="ContactEmail" class="form-control" type="email" required placeholder="hr@company.com" />
+            </div>
+
+            <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem;">
+                <a asp-controller="Members" asp-action="Details" asp-route-id="@ViewBag.ReceiverId" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Send Opportunity
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

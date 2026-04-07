@@ -1,0 +1,67 @@
+@model IEnumerable<FciSohag.Domain.Entities.SupportMessage>
+@{
+    ViewData["Title"] = "Support Inbox";
+}
+
+<section class="hero" style="padding-top: 6rem; padding-bottom: 4rem;">
+    <h1 style="font-size: 3rem; color: var(--primary);">Support <span style="color: var(--accent);">Inbox</span></h1>
+    <p>View and manage messages from the network members.</p>
+</section>
+
+<section class="container" style="padding-bottom: 8rem;">
+
+    @if (!Model.Any())
+    {
+        <div class="card" style="padding: 6rem; text-align: center; border: 1px dashed var(--gray-light);">
+            <div style="width: 100px; height: 100px; background: var(--light); color: var(--gray); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 2.5rem;">
+                <i class="fas fa-envelope-open"></i>
+            </div>
+            <h3 style="font-size: 1.5rem; color: var(--primary); margin-bottom: 1.5rem;">Intelligence Void</h3>
+            <p style="color: var(--gray); max-width: 500px; margin: 0 auto;">
+                There are currently no active transmissions from the member collective.
+            </p>
+        </div>
+    }
+    else
+    {
+        <div class="grid-3" style="grid-template-columns: 1fr;">
+            @foreach (var msg in Model)
+            {
+                <div class="card" style="border-left: 6px solid @(msg.IsRead ? "var(--gray-medium)" : "var(--primary)"); padding: 3rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem;">
+                        <div>
+                            <div style="font-size: 0.8rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 1rem;">
+                                @(msg.IsRead ? "Archived Transmission" : "Active Intelligence")
+                            </div>
+                            <h2 style="font-size: 2rem; margin-bottom: 0.5rem; color: var(--primary);">@msg.Subject</h2>
+                            <div style="display: flex; align-items: center; gap: 1rem; color: var(--gray); font-size: 0.95rem; font-weight: 600;">
+                                <div style="width: 32px; height: 32px; background: var(--primary-light); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <span>@(msg.Sender?.Profile?.FullName ?? "Unknown Member") <span style="font-weight: 400; opacity: 0.6;">(@msg.Sender?.Email)</span></span>
+                            </div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 0.9rem; font-weight: 600; color: var(--gray);">@msg.SentAt.ToString("MMM dd, yyyy • HH:mm")</div>
+                        </div>
+                    </div>
+
+                    <div style="background: var(--light); padding: 2.5rem; border-radius: 20px; border: 1px solid var(--gray-light); margin-bottom: 2rem;">
+                        <p style="font-size: 1.05rem; line-height: 1.8; color: var(--primary); white-space: pre-wrap; margin: 0;">@msg.Content</p>
+                    </div>
+
+                    @if (!msg.IsRead)
+                    {
+                        <div style="display: flex; justify-content: flex-end;">
+                            <form asp-action="MarkAsRead" asp-route-id="@msg.Id" method="post">
+                                <button type="submit" class="btn btn-secondary" style="padding: 0.75rem 2rem; font-size: 0.85rem;">
+                                    <i class="fas fa-check-circle"></i> Acknowledge
+                                </button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    }
+</section>

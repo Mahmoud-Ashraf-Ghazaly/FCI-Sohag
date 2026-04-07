@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Account Pending";
+}
+
+<div style="max-width: 500px; margin: 4rem auto; text-align: center;">
+    <div class="card">
+        <i class="fas fa-clock" style="font-size: 4rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+        <h2 style="color: var(--dark); margin-bottom: 1rem;">Account Under Review</h2>
+        <p style="color: var(--gray); margin-bottom: 2rem;">
+            Thank you for registering! Your account is currently pending approval by the administration.
+            This is to ensure the integrity and privacy of the FCI Sohag network.
+        </p>
+        <p style="color: var(--gray);">
+            Please check back later or wait for an admin to approve your uploaded credentials.
+        </p>
+        <div style="margin-top: 2rem;">
+            <a asp-action="Logout" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Return to Login
+            </a>
+        </div>
+    </div>
+</div>

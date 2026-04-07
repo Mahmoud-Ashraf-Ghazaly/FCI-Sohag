@@ -1,0 +1,123 @@
+@model FciSohag.Domain.Entities.Profile
+@{
+    ViewData["Title"] = Model.FullName;
+}
+
+<div class="container" style="padding-top: 6rem; padding-bottom: 8rem;">
+    <a asp-action="Index" style="display: inline-flex; align-items: center; gap: 0.75rem; color: var(--gray); font-weight: 600; font-size: 0.9rem; margin-bottom: 3rem;">
+        <i class="fas fa-arrow-left"></i> Back to Directory
+    </a>
+
+    <div style="display: grid; grid-template-columns: 1fr 2.5fr; gap: 4rem; align-items: start;">
+        <!-- Left Column: Card Image + Quick Links -->
+        <aside>
+            <div class="card" style="margin-bottom: 2rem;">
+                <div class="card-image-wrap" style="height: 350px;">
+                    @if (!string.IsNullOrEmpty(Model.PersonalPhotoPath))
+                    {
+                        <img src="@Model.PersonalPhotoPath" alt="@Model.FullName" />
+                    }
+                    else
+                    {
+                        <div style="width: 100%; height: 100%; background: var(--primary-light); display: flex; align-items: center; justify-content: center; font-size: 5rem; color: var(--primary);">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="glass-panel" style="padding: 2.5rem; border: 1px solid var(--gray-light);">
+                <h3 style="font-size: 1.1rem; color: var(--primary); margin-bottom: 2rem;">Contact Center</h3>
+                
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 40px; height: 40px; background: var(--primary-light); color: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-at"></i>
+                        </div>
+                        <div style="font-size: 0.85rem; font-weight: 500; color: var(--gray); overflow: hidden; text-overflow: ellipsis;">@Model.User!.Email</div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.LinkedInUrl))
+                    {
+                        <a href="@Model.LinkedInUrl" target="_blank" class="btn btn-secondary" style="width: 100%; justify-content: center; border-radius: 12px; gap: 1rem;">
+                             LinkedIn Profile <i class="fab fa-linkedin" style="color: #0A66C2;"></i>
+                        </a>
+                    }
+                    @if (!string.IsNullOrEmpty(Model.GitHubUrl))
+                    {
+                        <a href="@Model.GitHubUrl" target="_blank" class="btn btn-secondary" style="width: 100%; justify-content: center; border-radius: 12px; gap: 1rem;">
+                             GitHub Portfolio <i class="fab fa-github"></i>
+                        </a>
+                    }
+                    
+                    @if (!string.IsNullOrEmpty(Model.CvPath))
+                    {
+                        <a href="@Model.CvPath" target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center; border-radius: 12px; padding: 1rem;">
+                             Download CV / PDF <i class="fas fa-file-pdf"></i>
+                        </a>
+                    }
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Column: Details & Bio -->
+        <main>
+            <div style="margin-bottom: 4rem;">
+                <div style="font-size: 0.8rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 1rem;">
+                    Member of @Model.Department
+                </div>
+                <h1 style="font-size: 4rem; margin-bottom: 1.5rem; color: var(--primary);">@Model.FullName</h1>
+                
+                <div style="display: flex; gap: 1.5rem; align-items: center;">
+                    @if (Model.EmploymentStatus == FciSohag.Domain.Entities.EmploymentStatus.Employed)
+                    {
+                        <span class="badge badge-gold">@Model.JobTitle at @Model.CurrentCompany</span>
+                    }
+                    else if (Model.EmploymentStatus == FciSohag.Domain.Entities.EmploymentStatus.Student)
+                    {
+                        <span class="badge" style="background: var(--primary); color: var(--white);">Academic Member</span>
+                    }
+                    else
+                    {
+                        <span class="badge" style="background: var(--light); color: var(--gray);">Open to Opportunities</span>
+                    }
+                    
+                    <span style="color: var(--gray); font-weight: 600;"><i class="fas fa-graduation-cap"></i> Class of @Model.GraduationYear</span>
+                </div>
+            </div>
+
+            <section style="margin-bottom: 4rem;">
+                <h3 style="font-size: 1.75rem; color: var(--primary); margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem;">
+                    <div style="width: 8px; height: 8px; background: var(--accent); border-radius: 50%;"></div> Biography
+                </h3>
+                <p style="font-size: 1.1rem; line-height: 2; color: var(--gray);">
+                    @(!string.IsNullOrEmpty(Model.Bio) ? Model.Bio : "This professional is currently refining their profile details. Check back soon for more information on their career journey.")
+                </p>
+            </section>
+
+            <section>
+                <h3 style="font-size: 1.75rem; color: var(--primary); margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem;">
+                    <div style="width: 8px; height: 8px; background: var(--secondary); border-radius: 50%;"></div> Technical Skills
+                </h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                    @if (!string.IsNullOrEmpty(Model.Skills))
+                    {
+                        @foreach (var skill in Model.Skills.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries))
+                        {
+                            <span style="background: var(--light); color: var(--primary); padding: 0.6rem 1.5rem; border-radius: 12px; font-weight: 700; font-size: 0.85rem;">@skill</span>
+                        }
+                    }
+                </div>
+            </section>
+            
+            @if (User.IsInRole("Admin"))
+            {
+                <div style="margin-top: 6rem; padding-top: 4rem; border-top: 1px solid var(--gray-light);">
+                    <a asp-controller="Jobs" asp-action="SendJob" asp-route-receiverId="@Model.UserId" class="btn btn-accent" style="padding: 1.25rem 3rem; font-size: 1.1rem;">
+                        <i class="fas fa-paper-plane"></i> Send Job Opportunity
+                    </a>
+                </div>
+            }
+        </main>
+    </div>
+</div>

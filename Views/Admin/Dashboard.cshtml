@@ -1,0 +1,82 @@
+@model IEnumerable<FciSohag.Domain.Entities.ApplicationUser>
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="flex-between mb-4 mt-4">
+    <h2 style="color: var(--dark);"><i class="fas fa-shield-alt" style="color: var(--primary);"></i> Admin Dashboard</h2>
+</div>
+
+<div class="card">
+    <h3 class="mb-4">Pending Registrations</h3>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center" style="padding: 3rem; color: var(--gray);">
+            <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+            <p>All caught up! No pending registrations to review.</p>
+        </div>
+    }
+    else
+    {
+        <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #E2E8F0;">
+                        <th style="padding: 1rem;">User</th>
+                        <th style="padding: 1rem;">Department</th>
+                        <th style="padding: 1rem;">Credentials</th>
+                        <th style="padding: 1rem; text-align: right;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr style="border-bottom: 1px solid #E2E8F0;">
+                            <td style="padding: 1rem;">
+                                <div style="font-weight: 600;">@user.Profile?.FullName</div>
+                                <div style="font-size: 0.85rem; color: var(--gray);">@user.Email</div>
+                                <div style="font-size: 0.85rem; color: var(--gray);">Phone: @user.Profile?.Phone</div>
+                            </td>
+                            <td style="padding: 1rem;">
+                                <span class="badge" style="background: #E2E8F0; color: #475569;">@user.Profile?.Department</span>
+                            </td>
+                            <td style="padding: 1rem;">
+                                <div style="display: flex; gap: 0.5rem;">
+                                    @if (!string.IsNullOrEmpty(user.Profile?.PersonalPhotoPath))
+                                    {
+                                        <a href="@user.Profile.PersonalPhotoPath" target="_blank" class="btn btn-secondary" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">
+                                            <i class="fas fa-user-circle"></i> Photo
+                                        </a>
+                                    }
+                                    @if (!string.IsNullOrEmpty(user.Profile?.IdCardPhotoPath))
+                                    {
+                                        <a href="@user.Profile.IdCardPhotoPath" target="_blank" class="btn btn-secondary" style="padding: 0.3rem 0.6rem; font-size: 0.8rem;">
+                                            <i class="fas fa-id-card"></i> ID
+                                        </a>
+                                    }
+                                </div>
+                            </td>
+                            <td style="padding: 1rem; text-align: right;">
+                                <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                                    <form asp-action="ApproveUser" method="post" style="display: inline;">
+                                        <input type="hidden" name="id" value="@user.Id" />
+                                        <button type="submit" class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">
+                                            <i class="fas fa-check"></i> Approve
+                                        </button>
+                                    </form>
+                                    <form asp-action="RejectUser" method="post" style="display: inline;">
+                                        <input type="hidden" name="id" value="@user.Id" />
+                                        <button type="submit" class="btn btn-danger" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="return confirm('Reject this account?');">
+                                            <i class="fas fa-times"></i> Reject
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

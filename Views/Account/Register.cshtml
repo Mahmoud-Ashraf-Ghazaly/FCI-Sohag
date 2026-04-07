@@ -1,0 +1,94 @@
+@model RegisterDto
+@{
+    ViewData["Title"] = "Join the Network";
+}
+
+<div class="hero" style="padding-top: 6rem; padding-bottom: 3rem;">
+     <div style="display: inline-block; padding: 0.5rem 1.5rem; background: var(--primary-light); color: var(--primary); border-radius: 999px; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2rem;">
+        Member Application
+    </div>
+    <h1 style="font-size: 3rem; color: var(--primary);">Create Your Account</h1>
+    <p>Join the network to find exclusive jobs and connect with your peers.</p>
+</div>
+
+<section class="container" style="max-width: 900px; padding-bottom: 8rem;">
+    <div class="card" style="padding: 4rem; border: 1px solid var(--gray-light);">
+        <form asp-action="Register" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="All" style="color: var(--danger); font-size: 0.9rem; margin-bottom: 2rem; background: #FEF2F2; padding: 1.5rem; border-radius: 12px; list-style-position: inside;"></div>
+
+            <!-- Credentials Section -->
+            <div style="margin-bottom: 3rem;">
+                <h3 style="font-size: 1.25rem; color: var(--primary); margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;">
+                    <div style="width: 6px; height: 6px; background: var(--accent); border-radius: 50%;"></div> Account Security
+                </h3>
+                <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+                    <div class="form-group">
+                        <label asp-for="Email" class="form-label">Email Address</label>
+                        <input asp-for="Email" class="form-control" placeholder="fci@sohag.edu" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Password" class="form-label">Password</label>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="••••••••" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div style="margin-bottom: 3rem;">
+                <h3 style="font-size: 1.25rem; color: var(--primary); margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;">
+                    <div style="width: 6px; height: 6px; background: var(--secondary); border-radius: 50%;"></div> Profile Details
+                </h3>
+                <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+                    <div class="form-group">
+                        <label asp-for="FullName" class="form-label">Full Name</label>
+                        <input asp-for="FullName" class="form-control" placeholder="John Doe" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="NationalId" class="form-label">National ID Number</label>
+                        <input asp-for="NationalId" class="form-control" placeholder="299..." />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Phone" class="form-label">Contact Number</label>
+                        <input asp-for="Phone" class="form-control" placeholder="01..." />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Department" class="form-label">Academic Department</label>
+                        <select asp-for="Department" class="form-control">
+                            <option value="">Select Department...</option>
+                            <option value="CS">Computer Science</option>
+                            <option value="IS">Information Systems</option>
+                            <option value="IT">Information Technology</option>
+                            <option value="AI">Artificial Intelligence</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Document Uploads -->
+            <div style="margin-bottom: 4rem;">
+                <h3 style="font-size: 1.25rem; color: var(--primary); margin-bottom: 2rem; display: flex; align-items: center; gap: 0.75rem;">
+                    <div style="width: 6px; height: 6px; background: var(--primary); border-radius: 50%;"></div> Identity Verification
+                </h3>
+                <div style="background: var(--light); padding: 2.5rem; border-radius: 20px; border: 1px dashed var(--gray-light);">
+                    <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+                        <div class="form-group">
+                            <label asp-for="PersonalPhoto" class="form-label">Personal Photo</label>
+                            <input type="file" asp-for="PersonalPhoto" class="form-control" accept="image/*" />
+                        </div>
+                        <div class="form-group">
+                            <label asp-for="IdCardPhoto" class="form-label">ID Card Photo</label>
+                            <input type="file" asp-for="IdCardPhoto" class="form-control" accept="image/*" />
+                        </div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: var(--gray); text-align: center; margin-top: 1rem;">
+                        <i class="fas fa-shield-alt"></i> Your photos are only used for account verification by the admin.
+                    </p>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 1.5rem; font-size: 1.2rem;">
+                Create Account
+            </button>
+        </form>
+    </div>
+</section>
